@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Early Sign-Up | Game Jam Prep High School Summer Camp</title>
+
+  <!-- Google Fonts: Editorial Serif (Playfair Display) + Clean Sans (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            camp: {
+              bg: '#0b0e14',
+              surface: '#131822',
+              surfaceHover: '#19202e',
+              border: '#232b3b',
+              text: '#f1f5f9',
+              muted: '#94a3b8',
+              accent: '#38bdf8',
+              accentHover: '#0ea5e9',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-camp-bg text-camp-text font-sans antialiased selection:bg-camp-accent/30 selection:text-white min-h-screen flex flex-col">
+
+  <!-- Sticky Dark Header -->
+  <header class="sticky top-0 z-50 bg-camp-bg/90 backdrop-blur-md border-b border-camp-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand & Back Links -->
+      <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+        <!--<a
+          href="index.html"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-camp-muted hover:text-camp-accent transition-colors shrink-0"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Main Site</span>
+        </a>
+        <span class="text-camp-border hidden sm:inline" aria-hidden="true">/</span>-->
+        <!--<a
+          href="projects-camp.html"
+        </a>  class="hidden sm:inline-block text-sm font-medium text-camp-muted hover:text-camp-text transition-colors shrink-0"
+        >
+          Projects &amp; Camp
+        </a>-->
+        <div class="h-5 w-px bg-camp-border hidden md:block"></div>
+        <a href="#" class="font-serif text-lg sm:text-xl font-semibold tracking-tight text-camp-text truncate">
+          Game Jam Prep Camp
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-6 shrink-0">
+        <a href="#cohorts" class="text-sm font-medium text-camp-muted hover:text-camp-text transition-colors">
+          Cohorts
+        </a>
+        <a
+          href="#early-signup"
+          class="inline-flex items-center justify-center rounded-lg bg-camp-accent px-4 py-2.5 text-sm font-semibold text-camp-bg hover:bg-camp-accentHover transition-colors"
+        >
+          Early Sign-Up
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation menu"
+        class="md:hidden inline-flex items-center justify-center rounded-lg border border-camp-border bg-camp-surface p-2.5 text-camp-text hover:border-camp-accent transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" aria-label="Mobile" class="hidden md:hidden border-t border-camp-border bg-camp-surface px-4 py-4 space-y-2">
+      <a href="index.html" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-camp-muted hover:bg-camp-bg hover:text-camp-text">
+        &larr; Main Site (index.html)
+      </a>
+      <a href="projects-camp.html" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-camp-muted hover:bg-camp-bg hover:text-camp-text">
+        Projects &amp; Camp Hub
+      </a>
+      <a href="#cohorts" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-camp-muted hover:bg-camp-bg hover:text-camp-text">
+        6-Cohort Schedule
+      </a>
+      <a href="#early-signup" class="block rounded-lg bg-camp-accent px-3 py-2.5 text-center text-sm font-semibold text-camp-bg hover:bg-camp-accentHover">
+        Early Sign-Up
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-camp-border">
+      <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[48rem] h-[24rem] rounded-full bg-camp-accent/10 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative">
+        <div class="max-w-3xl">
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-camp-text mb-6">
+            Game Jam Prep Summer Camp
+          </h1>
+
+          <p class="text-base sm:text-lg text-camp-muted leading-relaxed mb-8 max-w-2xl">
+            A hands-on, one-week high school program preparing students for our Game Jam. Submit an early sign-up to help us estimate attendance and plan mentors, rooms, and equipment across six weekday cohorts.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 mb-12">
+            <a
+              href="#early-signup"
+              class="inline-flex items-center justify-center rounded-lg bg-camp-accent px-6 py-3.5 text-sm font-semibold text-camp-bg hover:bg-camp-accentHover transition-colors"
+            >
+              Early Sign-Up
+            </a>
+            <a
+              href="#cohorts"
+              class="inline-flex items-center justify-center rounded-lg border border-camp-border bg-camp-surface px-6 py-3.5 text-sm font-medium text-camp-text hover:bg-camp-surfaceHover transition-colors"
+            >
+              View 6 Cohorts
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-camp-border">
+            <div class="rounded-xl bg-camp-surface/80 border border-camp-border p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-camp-muted mb-1">Three Weeks</p>
+              <p class="text-sm font-medium text-camp-text">July 5–9 &middot; July 12–16 &middot; July 19–23</p>
+            </div>
+            <div class="rounded-xl bg-camp-surface/80 border border-camp-border p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-camp-muted mb-1">Weekday Sessions</p>
+              <p class="text-sm font-medium text-camp-text">8:00 AM–12:00 PM &amp; 1:00 PM–5:00 PM</p>
+            </div>
+            <div class="rounded-xl bg-camp-surface/80 border border-camp-border p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-camp-muted mb-1">Target Capacity</p>
+              <p class="text-sm font-medium text-camp-text">20 Students per Cohort (120 Total)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Cohort Schedule Grid -->
+    <section id="cohorts" class="py-16 sm:py-24 border-b border-camp-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <span class="block text-xs font-semibold uppercase tracking-widest text-camp-accent mb-2">
+              Capacity Planning
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-camp-text mb-3">
+              6 Weekday Cohorts
+            </h2>
+            <p class="text-camp-muted text-sm sm:text-base">
+              Each cohort targets <strong class="text-camp-text">20 students</strong>. Select a cohort to pre-fill the early sign-up form.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-camp-border bg-camp-surface px-5 py-3.5 shrink-0 flex items-center gap-5">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-camp-muted">Estimated Total</p>
+              <p class="text-xl font-semibold text-camp-text">
+                <span id="total-estimated-count">0</span>
+                <span class="text-sm font-normal text-camp-muted">/ 120</span>
+              </p>
+            </div>
+            <span id="data-source-badge" class="rounded-full border border-camp-border bg-camp-bg px-3 py-1 text-xs font-medium text-camp-muted">
+              Local Preview
+            </span>
+          </div>
+        </div>
+
+        <div id="cohorts-container" class="space-y-10"></div>
+      </div>
+    </section>
+
+    <!-- Early Sign-Up Form -->
+    <section id="early-signup" class="py-16 sm:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="block text-xs font-semibold uppercase tracking-widest text-camp-accent mb-2">
+            Headcount List
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-camp-text mb-3">
+            Early Sign-Up Form
+          </h2>
+          <p class="text-camp-muted text-sm sm:text-base leading-relaxed">
+            Non-binding estimate only—no payment or deposit is collected at this stage.
+          </p>
+        </div>
+
+        <!-- Accessible Status Feedback -->
+        <div
+          id="status-banner"
+          class="hidden mb-6 rounded-xl border px-5 py-4 text-sm leading-relaxed"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <form
+          id="signup-form"
+          class="rounded-2xl border border-camp-border bg-camp-surface p-6 sm:p-10 shadow-xl shadow-black/30 space-y-6"
+          novalidate
+        >
+          <!-- Non-binding Estimate Notice -->
+          <div class="rounded-lg border border-camp-border bg-camp-bg/70 px-4 py-3 flex items-start gap-3 text-xs sm:text-sm text-camp-muted">
+            <svg class="w-4 h-4 text-camp-accent shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>
+              <strong class="text-camp-text">Non-binding estimate:</strong> Submitting does not reserve a guaranteed seat or generate an invoice. Final registration will be emailed when dates and tuition are confirmed.
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- student_name -->
+            <div>
+              <label for="student_name" class="block text-sm font-medium text-camp-text mb-2">
+                Student Name <span class="text-camp-accent">*</span>
+              </label>
+              <input
+                type="text"
+                id="student_name"
+                name="student_name"
+                required
+                placeholder="Alex Rivera"
+                class="w-full rounded-lg border border-camp-border bg-camp-bg px-4 py-3 text-sm text-camp-text placeholder:text-camp-muted/60 focus:border-camp-accent focus:outline-none focus:ring-2 focus:ring-camp-accent/25"
+              />
+            </div>
+
+            <!-- email -->
+            <div>
+              <label for="email" class="block text-sm font-medium text-camp-text mb-2">
+                Student or Parent Email <span class="text-camp-accent">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="name@example.com"
+                class="w-full rounded-lg border border-camp-border bg-camp-bg px-4 py-3 text-sm text-camp-text placeholder:text-camp-muted/60 focus:border-camp-accent focus:outline-none focus:ring-2 focus:ring-camp-accent/25"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- grade -->
+            <div>
+              <label for="grade" class="block text-sm font-medium text-camp-text mb-2">
+                Grade Level (Next School Year) <span class="text-camp-accent">*</span>
+              </label>
+              <select
+                id="grade"
+                name="grade"
+                required
+                class="w-full rounded-lg border border-camp-border bg-camp-bg px-4 py-3 text-sm text-camp-text focus:border-camp-accent focus:outline-none focus:ring-2 focus:ring-camp-accent/25"
+              >
+                <option value="">Select grade</option>
+                <option value="9">9th Grade</option>
+                <option value="10">10th Grade</option>
+                <option value="11">11th Grade</option>
+                <option value="12">12th Grade</option>
+              </select>
+            </div>
+
+            <!-- likelihood -->
+            <div>
+              <label for="likelihood" class="block text-sm font-medium text-camp-text mb-2">
+                Likelihood of Attending <span class="text-camp-accent">*</span>
+              </label>
+              <select
+                id="likelihood"
+                name="likelihood"
+                required
+                class="w-full rounded-lg border border-camp-border bg-camp-bg px-4 py-3 text-sm text-camp-text focus:border-camp-accent focus:outline-none focus:ring-2 focus:ring-camp-accent/25"
+              >
+                <option value="very-likely">Very likely (dates &amp; tuition permitting)</option>
+                <option value="maybe">Interested / deciding</option>
+                <option value="updates-only">Just send me announcements</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- cohort -->
+          <div>
+            <label for="cohort" class="block text-sm font-medium text-camp-text mb-2">
+              Preferred Cohort <span class="text-camp-accent">*</span>
+            </label>
+            <select
+              id="cohort"
+              name="cohort"
+              required
+              class="w-full rounded-lg border border-camp-border bg-camp-bg px-4 py-3 text-sm text-camp-text focus:border-camp-accent focus:outline-none focus:ring-2 focus:ring-camp-accent/25"
+            >
+              <option value="">Select a cohort...</option>
+              <option value="jul5-am">jul5-am — Week of July 5 (July 5–9) · 8:00 AM–12:00 PM</option>
+              <option value="jul5-pm">jul5-pm — Week of July 5 (July 5–9) · 1:00 PM–5:00 PM</option>
+              <option value="jul12-am">jul12-am — Week of July 12 (July 12–16) · 8:00 AM–12:00 PM</option>
+              <option value="jul12-pm">jul12-pm — Week of July 12 (July 12–16) · 1:00 PM–5:00 PM</option>
+              <option value="jul19-am">jul19-am — Week of July 19 (July 19–23) · 8:00 AM–12:00 PM</option>
+              <option value="jul19-pm">jul19-pm — Week of July 19 (July 19–23) · 1:00 PM–5:00 PM</option>
+              <option value="flexible">flexible — Either / Flexible</option>
+            </select>
+          </div>
+
+          <!-- optional source input -->
+          <div>
+            <label for="source" class="block text-sm font-medium text-camp-text mb-2">
+              Referral / Source <span class="text-camp-muted font-normal">(Optional)</span>
+            </label>
+            <input
+              type="text"
+              id="source"
+              name="source"
+              placeholder="e.g., Main site, counselor, flyer, Discord"
+              class="w-full rounded-lg border border-camp-border bg-camp-bg px-4 py-3 text-sm text-camp-text placeholder:text-camp-muted/60 focus:border-camp-accent focus:outline-none focus:ring-2 focus:ring-camp-accent/25"
+            />
+          </div>
+
+          <!-- required consent checkbox -->
+          <div class="pt-1">
+            <label class="flex items-start gap-3 cursor-pointer group">
+              <input
+                type="checkbox"
+                id="consent"
+                name="consent"
+                required
+                class="mt-1 h-4 w-4 rounded border-camp-border bg-camp-bg text-camp-accent focus:ring-camp-accent/40 cursor-pointer accent-[#38bdf8]"
+              />
+              <span class="text-sm text-camp-muted group-hover:text-camp-text/90 leading-relaxed">
+                I consent to receive email updates about registration opening, schedule details, and camp announcements. <span class="text-camp-accent">*</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center rounded-lg bg-camp-accent px-8 py-3.5 text-sm font-semibold text-camp-bg hover:bg-camp-accentHover transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              Submit Early Sign-Up
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Dark Footer -->
+  <footer class="border-t border-camp-border bg-camp-bg py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-camp-muted">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-serif text-camp-text font-medium">Game Jam Prep Summer Camp</span>
+        <span class="text-camp-border" aria-hidden="true">&bull;</span>
+        <span>Non-binding capacity estimate</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="projects-camp.html" class="hover:text-camp-accent transition-colors">Projects &amp; Camp</a>
+        <a href="index.html" class="hover:text-camp-accent transition-colors">&larr; Main Site</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Replace with your deployed Google Apps Script Web App URL
+      const SHEET_API_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+      const TARGET_CAPACITY = 20;
+      const STORAGE_KEY = 'game_jam_camp_preview_counts_v1';
+
+      const WEEKS = [
+        {
+          title: 'Week 1',
+          dates: 'July 5–9',
+          cohorts: [
+            { id: 'jul5-am', label: 'Cohort 1', session: 'Morning Session', time: '8:00 AM–12:00 PM', dates: 'July 5–9' },
+            { id: 'jul5-pm', label: 'Cohort 2', session: 'Afternoon Session', time: '1:00 PM–5:00 PM', dates: 'July 5–9' },
+          ],
+        },
+        {
+          title: 'Week 2',
+          dates: 'July 12–16',
+          cohorts: [
+            { id: 'jul12-am', label: 'Cohort 3', session: 'Morning Session', time: '8:00 AM–12:00 PM', dates: 'July 12–16' },
+            { id: 'jul12-pm', label: 'Cohort 4', session: 'Afternoon Session', time: '1:00 PM–5:00 PM', dates: 'July 12–16' },
+          ],
+        },
+        {
+          title: 'Week 3',
+          dates: 'July 19–23',
+          cohorts: [
+            { id: 'jul19-am', label: 'Cohort 5', session: 'Morning Session', time: '8:00 AM–12:00 PM', dates: 'July 19–23' },
+            { id: 'jul19-pm', label: 'Cohort 6', session: 'Afternoon Session', time: '1:00 PM–5:00 PM', dates: 'July 19–23' },
+          ],
+        },
+      ];
+
+      const COHORT_IDS = WEEKS.flatMap((w) => w.cohorts.map((c) => c.id));
+
+      const cohortsContainer = document.getElementById('cohorts-container');
+      const totalEstimatedEl = document.getElementById('total-estimated-count');
+      const dataSourceBadge = document.getElementById('data-source-badge');
+      const cohortSelect = document.getElementById('cohort');
+      const sourceInput = document.getElementById('source');
+      const form = document.getElementById('signup-form');
+      const statusBanner = document.getElementById('status-banner');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      let counts = loadLocalCounts();
+      let isLiveBackend = false;
+
+      // Mobile nav toggle
+      mobileMenuBtn.addEventListener('click', () => {
+        const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileNav.classList.toggle('hidden');
+      });
+
+      // Auto-populate source from ?source= or ?utm_source=
+      const params = new URLSearchParams(window.location.search);
+      const querySource = (params.get('source') || params.get('utm_source') || '').trim();
+      if (querySource && !sourceInput.value) {
+        sourceInput.value = querySource;
+      }
+
+      function isPlaceholderUrl(url) {
+        return !url || url.includes('YOUR_SCRIPT_ID');
+      }
+
+      function loadLocalCounts() {
+        const fallback = Object.fromEntries(COHORT_IDS.map((id) => [id, 0]));
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          COHORT_IDS.forEach((id) => {
+            fallback[id] = Math.max(0, Number(parsed[id] || 0));
+          });
+        } catch (_) {
+          // Ignore storage errors
+        }
+        return fallback;
+      }
+
+      function saveLocalCounts(nextCounts) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextCounts));
+        } catch (_) {
+          // Ignore storage errors
+        }
+      }
+
+      function showStatus(type, message) {
+        statusBanner.classList.remove(
+          'hidden',
+          'border-camp-accent/40', 'bg-camp-accent/10', 'text-camp-text',
+          'border-red-500/40', 'bg-red-500/10', 'text-red-200'
+        );
+        if (type === 'error') {
+          statusBanner.classList.add('border-red-500/40', 'bg-red-500/10', 'text-red-200');
+        } else {
+          statusBanner.classList.add('border-camp-accent/40', 'bg-camp-accent/10', 'text-camp-text');
+        }
+        statusBanner.textContent = message;
+        statusBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderCohorts() {
+        const selectedId = cohortSelect.value;
+        let total = 0;
+
+        cohortsContainer.innerHTML = WEEKS.map((week) => {
+          const cards = week.cohorts.map((cohort) => {
+            const count = Math.max(0, Number(counts[cohort.id] || 0));
+            total += count;
+            const pct = Math.min(100, Math.round((count / TARGET_CAPACITY) * 100));
+            const isSelected = selectedId === cohort.id;
+
+            let statusText = 'Open Estimate';
+            let statusClass = 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300';
+            if (count >= TARGET_CAPACITY) {
+              statusText = 'At Target (20)';
+              statusClass = 'border-amber-500/40 bg-amber-500/10 text-amber-300';
+            } else if (count >= 15) {
+              statusText = 'Nearly Full';
+              statusClass = 'border-camp-accent/40 bg-camp-accent/10 text-camp-accent';
+            }
+
+            return `
+              <article
+                data-cohort-card="${cohort.id}"
+                class="rounded-2xl border ${
+                  isSelected
+                    ? 'border-camp-accent bg-camp-surfaceHover ring-1 ring-camp-accent/40'
+                    : 'border-camp-border bg-camp-surface hover:border-camp-muted/40'
+                } p-6 flex flex-col justify-between gap-6 transition-all"
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <div>
+                      <span class="block text-xs font-semibold uppercase tracking-widest text-camp-accent mb-1">
+                        ${cohort.label} &middot; ${cohort.id}
+                      </span>
+                      <h4 class="font-serif text-xl sm:text-2xl font-semibold text-camp-text">
+                        ${cohort.session}
+                      </h4>
+                    </div>
+                    <span data-cohort-badge class="shrink-0 rounded-full border px-3 py-1 text-xs font-medium ${statusClass}">
+                      ${statusText}
+                    </span>
+                  </div>
+
+                  <p class="text-sm text-camp-muted mb-5">
+                    ${cohort.dates} &middot; ${cohort.time}
+                  </p>
+
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-camp-muted">Target: <strong class="text-camp-text">${TARGET_CAPACITY}</strong></span>
+                      <span data-cohort-count class="font-semibold text-camp-text">${count} / ${TARGET_CAPACITY}</span>
+                    </div>
+                    <div class="h-2.5 w-full rounded-full bg-camp-bg overflow-hidden border border-camp-border/70">
+                      <div
+                        data-cohort-meter
+                        class="h-full rounded-full transition-all duration-500 ${count >= TARGET_CAPACITY ? 'bg-amber-400' : 'bg-camp-accent'}"
+                        style="width: ${pct}%;"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  data-select-cohort="${cohort.id}"
+                  class="w-full rounded-lg border ${
+                    isSelected
+                      ? 'border-camp-accent bg-camp-accent text-camp-bg font-semibold'
+                      : 'border-camp-border bg-camp-bg text-camp-text hover:border-camp-accent hover:text-camp-accent font-medium'
+                  } px-4 py-2.5 text-sm transition-colors"
+                >
+                  ${isSelected ? 'Selected Cohort' : 'Select Cohort'}
+                </button>
+              </article>
+            `;
+          }).join('');
+
+          return `
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 mb-4 pb-2 border-b border-camp-border/70">
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-camp-text">${week.title}</h3>
+                <span class="text-xs font-medium uppercase tracking-wider text-camp-muted">${week.dates} &middot; Weekdays</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${cards}</div>
+            </div>
+          `;
+        }).join('');
+
+        totalEstimatedEl.textContent = String(total);
+        dataSourceBadge.textContent = isLiveBackend ? 'Live Google Sheet' : 'Local Preview';
+
+        cohortsContainer.querySelectorAll('[data-select-cohort]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            cohortSelect.value = btn.getAttribute('data-select-cohort');
+            renderCohorts();
+            document.getElementById('early-signup').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      // Public/internal meter updater required by live backend integration
+      function updateCohortMeter(cohortId, count) {
+        if (!COHORT_IDS.includes(cohortId)) return;
+        counts[cohortId] = Math.max(0, Number(count || 0));
+        renderCohorts();
+      }
+
+      async function loadLiveCounts() {
+        if (isPlaceholderUrl(SHEET_API_URL)) {
+          isLiveBackend = false;
+          counts = loadLocalCounts();
+          renderCohorts();
+          return;
+        }
+
+        try {
+          const res = await fetch(SHEET_API_URL, { method: 'GET' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          if (!json || !json.ok || !json.counts) throw new Error('Invalid counts payload');
+
+          isLiveBackend = true;
+          COHORT_IDS.forEach((id) => {
+            updateCohortMeter(id, Number(json.counts[id] || 0));
+          });
+        } catch (err) {
+          console.warn('Falling back to localStorage counts:', err);
+          isLiveBackend = false;
+          counts = loadLocalCounts();
+          renderCohorts();
+        }
+      }
+
+      cohortSelect.addEventListener('change', renderCohorts);
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalLabel = submitBtn.textContent;
+
+        const payload = {
+          studentName: form.student_name.value.trim(),
+          email: form.email.value.trim(),
+          grade: form.grade.value,
+          cohort: form.cohort.value,
+          likelihood: form.likelihood.value,
+          source: form.source.value.trim(),
+          consent: Boolean(form.consent.checked),
+        };
+
+        const errors = [];
+        if (!payload.studentName) errors.push('Student name is required.');
+        if (!payload.email || !payload.email.includes('@')) errors.push('A valid email address is required.');
+        if (!payload.grade) errors.push('Please select a grade level.');
+        if (!payload.cohort) errors.push('Please select a cohort.');
+        if (!payload.consent) errors.push('Please check the consent box to receive updates.');
+
+        if (errors.length > 0) {
+          showStatus('error', errors.join(' '));
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving...';
+
+        try {
+          if (isPlaceholderUrl(SHEET_API_URL)) {
+            if (COHORT_IDS.includes(payload.cohort)) {
+              counts[payload.cohort] = Number(counts[payload.cohort] || 0) + 1;
+              saveLocalCounts(counts);
+            }
+            renderCohorts();
+            showStatus(
+              'success',
+              `Thanks, ${escapeHtml(payload.studentName)} — your non-binding estimate for ${escapeHtml(payload.cohort)} was saved in local preview mode. Replace SHEET_API_URL to record to Google Sheets.`
+            );
+          } else {
+            const res = await fetch(SHEET_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload),
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+            await loadLiveCounts();
+            showStatus(
+              'success',
+              `Thanks, ${escapeHtml(payload.studentName)} — you're on the early headcount list for ${escapeHtml(payload.cohort)}.`
+            );
+          }
+
+          const keepSource = payload.source;
+          form.reset();
+          if (keepSource) sourceInput.value = keepSource;
+        } catch (err) {
+          console.error('Sign-up submission error:', err);
+          showStatus('error', 'Could not submit your sign-up right now. Please try again in a moment.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      });
+
+      // Initial render & live count sync
+      renderCohorts();
+      loadLiveCounts();
+    })();
+  </script>
+</body>
+</html>
